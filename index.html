@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GTA V Game Montage</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #111; color: white; overflow-x: hidden; }
+  header {
+    height: 100vh;
+    background: url('https://images5.alphacoders.com/646/646923.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-shadow: 2px 2px 5px black;
+  }
+  header h1 { font-size: 4rem; animation: fadeIn 2s ease-in; }
+  header p { font-size: 1.2rem; margin-top: 10px; animation: fadeIn 3s ease-in; }
+  @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  section { padding: 50px; text-align: center; }
+  section h2 { margin-bottom: 20px; font-size: 2rem; }
+  .montage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+  }
+  .montage-grid img, .montage-grid video {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s;
+  }
+  .montage-grid img:hover, .montage-grid video:hover {
+    transform: scale(1.05);
+  }
+  footer {
+    background: #000;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GTA V Montage</h1>
+  <p>A cinematic tribute to Los Santos</p>
+</header>
+
+<section>
+  <h2>Action Shots</h2>
+  <div class="montage-grid">
+    <img src="https://images6.alphacoders.com/393/393483.jpg" alt="GTA Car Chase">
+    <img src="https://images2.alphacoders.com/133/1331061.jpeg" alt="GTA Gunfight">
+    <img src="https://images4.alphacoders.com/637/637167.jpg" alt="GTA Helicopter">
+    <img src="https://images6.alphacoders.com/393/393464.jpg" alt="GTA City Night">
+  </div>
+</section>
+
+<section>
+  <h2>Cinematic Moments</h2>
+  <div class="montage-grid">
+    <video src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay muted loop></video>
+    <video src="https://www.w3schools.com/html/movie.mp4" autoplay muted loop></video>
+    <img src="https://images3.alphacoders.com/133/1331056.jpeg" alt="Trevor GTA">
+    <img src="https://images4.alphacoders.com/632/632514.jpg" alt="GTA Heist">
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 GTA V Montage Fan Page | Made for demo purposes only
+</footer>
+
+<script>
+  // Simple scroll animation
+  const sections = document.querySelectorAll("section");
+  window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100) {
+        sec.style.opacity = 1;
+        sec.style.transform = "translateY(0)";
+      }
+    });
+  });
+  sections.forEach(sec => {
+    sec.style.opacity = 0;
+    sec.style.transform = "translateY(50px)";
+    sec.style.transition = "opacity 1s ease, transform 1s ease";
+  });
+</script>
+
+</body>
+</html>
